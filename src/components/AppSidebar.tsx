@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import {
   ShoppingCart, List, Package, Receipt, CalendarCheck,
   XCircle, CheckSquare, BarChart3, Settings, Users,
-  Tag, UtensilsCrossed, LogOut, CreditCard
+  Tag, UtensilsCrossed, LogOut, CreditCard, UserCircle
 } from 'lucide-react';
 import { UserRole } from '@/types';
 
@@ -17,12 +17,12 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { label: 'Ventes', path: '/dashboard/sales', icon: <ShoppingCart className="h-5 w-5" />, roles: ['caissiere', 'manager'] },
+  { label: 'Ventes', path: '/dashboard/sales', icon: <ShoppingCart className="h-5 w-5" />, roles: ['caissiere'] },
   { label: 'Consultation Ventes', path: '/dashboard/sales-list', icon: <List className="h-5 w-5" />, roles: ['caissiere', 'manager'] },
-  { label: 'Saisie Stock', path: '/dashboard/stock-entry', icon: <Package className="h-5 w-5" />, roles: ['caissiere', 'manager'] },
+  { label: 'Saisie Stock', path: '/dashboard/stock-entry', icon: <Package className="h-5 w-5" />, roles: ['caissiere'] },
   { label: 'Dépenses', path: '/dashboard/expenses', icon: <Receipt className="h-5 w-5" />, roles: ['caissiere', 'manager'] },
-  { label: 'Ticket Avoir', path: '/dashboard/credit-notes', icon: <CreditCard className="h-5 w-5" />, roles: ['caissiere', 'manager'] },
-  { label: 'Clôture Journée', path: '/dashboard/day-closure', icon: <CalendarCheck className="h-5 w-5" />, roles: ['caissiere', 'manager'] },
+  { label: 'Ticket Avoir', path: '/dashboard/credit-notes', icon: <CreditCard className="h-5 w-5" />, roles: ['caissiere'] },
+  { label: 'Clôture Journée', path: '/dashboard/day-closure', icon: <CalendarCheck className="h-5 w-5" />, roles: ['caissiere'] },
   { label: 'Annuler Ventes', path: '/dashboard/cancel-sales', icon: <XCircle className="h-5 w-5" />, roles: ['manager'] },
   { label: 'Valider Stocks', path: '/dashboard/validate-stock', icon: <CheckSquare className="h-5 w-5" />, roles: ['manager'] },
   { label: 'Tableau de Bord', path: '/dashboard/stats', icon: <BarChart3 className="h-5 w-5" />, roles: ['admin'] },
@@ -30,6 +30,7 @@ const navItems: NavItem[] = [
   { label: 'Utilisateurs', path: '/dashboard/users', icon: <Users className="h-5 w-5" />, roles: ['admin'] },
   { label: 'Catégories', path: '/dashboard/categories', icon: <Tag className="h-5 w-5" />, roles: ['admin'] },
   { label: 'Produits', path: '/dashboard/products', icon: <UtensilsCrossed className="h-5 w-5" />, roles: ['admin'] },
+  { label: 'Mon Profil', path: '/dashboard/profile', icon: <UserCircle className="h-5 w-5" />, roles: ['caissiere', 'manager', 'admin'] },
 ];
 
 const AppSidebar: React.FC = () => {
@@ -53,7 +54,6 @@ const AppSidebar: React.FC = () => {
 
   return (
     <aside className="flex h-screen w-64 flex-col bg-sidebar text-sidebar-foreground border-r border-sidebar-border">
-      {/* Header */}
       <div className="flex items-center gap-3 px-5 py-5 border-b border-sidebar-border">
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
           <ShoppingCart className="h-5 w-5" />
@@ -64,7 +64,6 @@ const AppSidebar: React.FC = () => {
         </div>
       </div>
 
-      {/* Nav */}
       <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
         {filteredItems.map(item => (
           <NavLink
@@ -85,7 +84,6 @@ const AppSidebar: React.FC = () => {
         ))}
       </nav>
 
-      {/* User & Logout */}
       <div className="border-t border-sidebar-border p-4">
         <div className="mb-3 px-1">
           <p className="text-sm font-medium truncate">{user.name}</p>

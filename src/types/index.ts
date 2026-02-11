@@ -6,12 +6,16 @@ export interface User {
   name: string;
   role: UserRole;
   active: boolean;
+  phone?: string;
+  address?: string;
+  photoUrl?: string;
 }
 
 export interface Category {
   id: string;
   name: string;
   description?: string;
+  imageUrl?: string;
 }
 
 export interface Product {
@@ -22,6 +26,7 @@ export interface Product {
   tvaRate: number; // percentage e.g. 20
   stock: number;
   active: boolean;
+  imageUrl?: string;
 }
 
 export interface CartItem {
